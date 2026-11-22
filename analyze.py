@@ -34,3 +34,7 @@ model = make_pipeline(
 )
 model.fit(train, a)
 pred = model.predict(test)
+print(metrics.classification_report(b, pred, zero_division=0))
+metrics.ConfusionMatrixDisplay.from_predictions(b, pred)
+plt.tight_layout()
+plt.savefig(out / "evaluation.png")
